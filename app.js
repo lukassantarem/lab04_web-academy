@@ -1,4 +1,4 @@
-/* eslint-env node */
+/* eslint-env node, es2021 */
 
 const express = require('express');
 const app = express();
