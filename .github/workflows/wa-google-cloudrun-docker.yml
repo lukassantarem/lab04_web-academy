@@ -16,6 +16,7 @@ jobs:
       - name: check-lint
         if: failure() && steps.lint-step.outcome == 'failure'
         run: echo "Codigo precisa ser revisto!!"
+
   build_docker:
     needs: lint
     runs-on: ubuntu-latest
@@ -35,8 +36,10 @@ jobs:
           context: ./
           push: true
           dockerfile: ./Dockerfile   # Specify the path to your Dockerfile here
-          tags: moisesgc/webacademy:latest
+          tags: lukassantarem/webacademy:latest
+
   deploy:
+    if: false
     needs: lint
     name: Setup Gcloud Account
     runs-on: ubuntu-latest
